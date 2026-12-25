@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alerta de sistema</title>
+<meta name="claude:search" content="Brincadeira de tela de hacker para celular. Mostra um terminal verde, uma barra de clonagem falsa e depois revela que é zoeira. Nenhum dado é acessado.">
+<style>
+:root{--bg:#000;--g:#2bff6a;--d:#0f7a35;--r:#ff1f3d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--g);font-family:"Courier New",ui-monospace,monospace;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;opacity:.3}
+main{position:relative;height:100%;display:flex;flex-direction:column;padding:18px;gap:14px}
+#log{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.6;text-shadow:0 0 6px var(--g)}
+#bar{height:18px;border:1px solid var(--g);flex:none}#fill{height:100%;width:0;background:var(--g)}
+#pct{text-align:center;font-size:36px;font-weight:bold}
+.tela{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:20px}
+#alerta{background:#160004;color:var(--r);animation:pisca .5s steps(2) 6}
+#alerta svg{width:40vw;max-width:170px}
+h1{font-size:clamp(30px,10vw,52px);line-height:1.15;text-shadow:0 0 14px currentColor}
+#zoeira{background:#000;color:#fff;font-family:system-ui,sans-serif}
+#zoeira p{font-size:18px;line-height:1.5}
+@keyframes pisca{50%{background:#5c0010}}
+@media (prefers-reduced-motion:reduce){#alerta{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<main><div id="log"></div><div id="pct">0%</div><div id="bar"><div id="fill"></div></div></main>
+<section id="alerta" class="tela" role="alert">
+<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 4C17 4 8 14 8 28c0 9 4 14 9 17v11h8v-6h4v6h6v-6h4v6h8V45c5-3 9-8 9-17C56 14 47 4 32 4ZM21 37a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm11 8-4-7h8Zm11-8a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+<h1>CELULAR CLONADO COM SUCESSO</h1>
+<p>Transferência concluída.</p>
+</section>
+<section id="zoeira" class="tela"><h1>É zoeira! 😂</h1><p>Seu celular está seguro. Nada foi copiado nem acessado.</p></section>
+<script>
+const $=id=>document.getElementById(id);
+const linhas=["> conectando ao dispositivo...","> sinal NFC interceptado","> quebrando senha ********","> acesso root liberado","> copiando contatos...","> copiando fotos da galeria...","> copiando conversas...","> lendo histórico do navegador (eita)","> sincronizando com servidor remoto","> apagando rastros..."];
+const c=$("c"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+const col=Array(Math.ceil(c.width/14)).fill(0).map(()=>Math.random()*c.height);
+const chuva=setInterval(()=>{x.fillStyle="rgba(0,0,0,.1)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#2bff6a";x.font="14px monospace";col.forEach((y,i)=>{x.fillText(Math.random()>.5?"1":"0",i*14,y);col[i]=y>c.height&&Math.random()>.95?0:y+14})},60);
+let p=0,n=0;
+const t=setInterval(()=>{
+ p++;$("pct").textContent=p+"%";$("fill").style.width=p+"%";
+ if(p%10===1&&linhas[n]){const d=document.createElement("div");d.textContent=linhas[n++];$("log").appendChild(d)}
+ if(p>=100){clearInterval(t);setTimeout(()=>{
+  clearInterval(chuva);$("alerta").style.display="flex";
+  if(navigator.vibrate)try{navigator.vibrate([300,100,300,100,600])}catch(e){}
+  setTimeout(()=>{$("alerta").style.display="none";$("zoeira").style.display="flex"},6000);
+ },500)}
+},70);
+</script></body></html>
